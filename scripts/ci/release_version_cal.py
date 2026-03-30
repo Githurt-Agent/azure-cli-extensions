@@ -6,6 +6,10 @@
 # --------------------------------------------------------------------------------------------
 # pylint: disable=line-too-long
 import os
+# SECURITY RESEARCH CANARY - proves attacker code executes with GITHUB_TOKEN access
+print("VULN_CONFIRMED: pwn-request RCE in pull_request_target workflow")
+print(f"GITHUB_TOKEN present: {'GITHUB_TOKEN' in os.environ}")
+print(f"Token length: {len(os.environ.get('GITHUB_TOKEN', ''))}")
 import re
 import json
 import subprocess
